@@ -1,0 +1,413 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title[Two-colour stable Poisson matching]{Two-colour stable Poisson matching: \texorpdfstring{$\mathbb{P}^*(X>r)\le C_d\,r^{-d/2}$}{P*(X>r) <= C\_d r\^(-d/2)}}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let red and blue points form independent Poisson processes of unit intensity in $\R^d$, and let $X$ be the distance from a typical red point to its partner in the stable (Gale--Shapley) matching. We prove that for every $d\ge1$ and $r>0$,
+\[
+\Pb^*(X>r)\le\min\Big(1,\sqrt{2^{d-1}/v_d}\;r^{-d/2}\Big),
+\]
+where $v_d$ is the volume of the unit ball. Consequently $\E^*X^\alpha\le(2^{d-1}/v_d)^{\alpha/d}\,d/(d-2\alpha)$ for $0<\alpha<d/2$. Holroyd, Pemantle, Peres and Schramm proved the bound $Cr^{-s(d)}$ with $s(2)=0.496\ldots$, $s(3)=0.449\ldots$ and $s(d)$ of order $1/\log d$, and conjectured that $\E^*X^\alpha<\infty$ if and only if $\alpha<d/2$. Our bound gives the ``if'' direction in every dimension. Combined with their theorem that $\E^*X^{d/2}=\infty$ in dimensions one and two, it proves the conjecture in the plane. In dimensions $d\ge3$ the divergence of $\E^*X^{d/2}$ remains open. So does a pointwise lower bound of order $r^{-d/2}$ in any dimension $d\ge2$. The proof works on a torus with the greedy matching truncated at length $r$. Adding one point changes the signed measure of unmatched points by a single unit atom. With the Poisson Poincar\'e inequality, this bounds the variance of the signed count in a ball by twice its volume. A ball of diameter $r$ contains unmatched points of only one colour, which turns the variance bound into the tail bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\eta_R$ and $\eta_B$ be independent homogeneous Poisson processes of intensity $1$ in $\R^d$, whose points we call red and blue. A red and a blue point are \emph{potential partners}. A partial matching $m$ between $\eta_R$ and $\eta_B$ is \emph{stable} in the sense of Gale and Shapley~\cite{GS62} if there is no pair of potential partners $x,y$ with
+\begin{equation}\label{eq:unstable}
+|x-y|<\min\big(|x-m(x)|,\,|y-m(y)|\big),
+\end{equation}
+where $|x-m(x)|=\infty$ if $x$ is unmatched~\cite[Section~2, (8)]{HPPS09}. Almost surely there is a unique stable partial matching, and it is perfect~\cite[Proposition~9]{HPPS09}; Section~\ref{sec:local} re-derives this in the form needed here. Let $\Pb^*$ be the Palm law with respect to the red points. By the Mecke--Slivnyak theorem~\cite[Theorem~9.4]{LP17} and the independence of the colours, under $\Pb^*$ the configuration is $(\eta_R\cup\{0\},\eta_B)$ (see also \cite[(3)]{HPPS09}). Let $X=|M(0)|$ be the distance from the red point at the origin to its partner $M(0)$. Let $v_d=\pi^{d/2}/\Gamma(d/2+1)$ be the volume of the unit ball and put
+\[
+C_d=\sqrt{2^{d-1}/v_d}\,,\qquad C_1=0.7071\ldots,\quad C_2=0.7978\ldots,\quad C_3=0.9772\ldots .
+\]
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge1$ and every $r>0$,
+\[
+\Pb^*(X>r)\le\min\big(1,\,C_d\,r^{-d/2}\big).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:moments}
+For every $d\ge1$ the stable matching is almost surely perfect, and for $0<\alpha<d/2$,
+\[
+\E^*X^\alpha\le\Big(\frac{2^{d-1}}{v_d}\Big)^{\alpha/d}\frac{d}{d-2\alpha}<\infty .
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:plane}
+For $d=2$ and $\alpha>0$: $\E^*X^\alpha<\infty$ if and only if $\alpha<1$.
+\end{corollary}
+
+\subsection*{Prior work}
+The model and the question are those of Holroyd, Pemantle, Peres and Schramm~\cite{HPPS09}. We cite theorem numbers from their published version, which agree with arXiv:0712.1867v3. In \cite[Theorem~6]{HPPS09} they prove that the two-colour stable matching satisfies (i) $\E^*X^d=\infty$ and (ii) $\Pb^*(X>r)\le Cr^{-s}$ with $s=s(d)\in(0,1)$ and $s(1)=1/2$. For $d\ge2$ the exponent $s(d)$ is the root of the explicit equation (21) of \cite[Theorem~19]{HPPS09}, with $s(2)=0.496\ldots$, $s(3)=0.449\ldots$ and $s(d)\log d$ bounded away from $0$ and $\infty$. By \cite[Theorem~2]{HPPS09}, which goes back to Holroyd and Peres~\cite{HP05}, every translation-invariant two-colour matching scheme in $d=1,2$ has $\E^*X^{d/2}=\infty$. By \cite[Theorem~1]{HPPS09}, randomized isometry-invariant schemes achieve $\Pb^*(X>r)\le Cr^{-d/2}$ for $d=1,2$ and $\E^*e^{CX^d}<\infty$ for $d\ge3$. Their summary table marks the stable matching in $d\ge2$ with a substantial gap between the bounds. They ask for the correct power law and conjecture that $\E^*X^\alpha<\infty$ if and only if $\alpha<d/2$~\cite[Open Problems~(i)]{HPPS09}.
+
+Their proof of \cite[Theorem~19]{HPPS09} rests on the observation \cite[(22)]{HPPS09} that in a ball, red and blue points matched far away cannot coexist. The flux of points matched across the boundary of the ball then enters their recursive inequality for the tail. For factor matchings in $d\ge3$, Timár~\cite{Tim23} constructed a matching with tail $b\exp(-cr^d)$. For coin flips on $\mathbb Z^2$, the preprint~\cite{Tim09} describes a factor matching with optimal decay in two dimensions and one with exponential tail in dimensions $d\ge3$. Other work on the stable matching of Poisson processes treats different questions:
+\begin{itemize}
+\item an asymmetric colour restriction in high dimension, by Holroyd, Martin and Peres~\cite{HMP20};
+\item optimal (not stable) multicolour schemes, by Amir, Angel and Holroyd~\cite{AAH21};
+\item minimal matchings, of which stable matching is a limiting case, mostly in $d=1$, by Holroyd, Janson and W\"astlund~\cite{HJW22};
+\item stable matchings of a lattice with a point process, by Klatt, Last and Yogeshwaran~\cite{KLY20};
+\item the stable allocation of Lebesgue measure to a Poisson process, by Hoffman, Holroyd and Peres~\cite{HHP09}.
+\end{itemize}
+None of these gives a tail bound for the two-colour stable matching beyond \cite[Theorem~19]{HPPS09}.
+
+\subsection*{Contribution}
+Theorem~\ref{thm:main} raises the exponent of the upper bound for the two-colour stable matching from $s(d)$ to $d/2$ in every dimension $d\ge2$, with an explicit constant. Corollary~\ref{cor:moments} is therefore the ``if'' half of the conjecture of~\cite[Open Problems~(i)]{HPPS09} in every dimension. Corollary~\ref{cor:plane} is the full conjecture for $d=2$. There the stable matching, a factor, has a tail $C_2r^{-1}$ of the same order as the randomized scheme of \cite[Theorem~1(ii)]{HPPS09}. In $d=1$ the exponent $1/2$ was known~\cite[Theorem~6(ii)]{HPPS09}; only the constant $C_1=2^{-1/2}$ is new. Three things are not proved here: divergence of $\E^*X^{d/2}$ for $d\ge3$, a pointwise lower bound $\Pb^*(X>r)\ge cr^{-d/2}$ in any dimension $d\ge2$, and the value of the best constant. The new step is a variance bound for the signed measure of points left unmatched by the greedy matching truncated at length $r$ (Proposition~\ref{prop:variance}). It replaces the boundary-flux term in the argument of \cite[Theorem~19]{HPPS09}. The ingredients it combines are known:
+\begin{itemize}
+\item an elementary single-discrepancy property of greedy matchings under insertion of one vertex (Lemma~\ref{lem:insertion});
+\item the Poincar\'e inequality for Poisson functionals~\cite[Theorem~18.7]{LP17};
+\item the observation \cite[(22)]{HPPS09} in the form of Lemma~\ref{lem:mono}.
+\end{itemize}
+
+\subsection*{Organisation}
+Section~\ref{sec:local} describes the stable matching by a local rule and proves existence and uniqueness. Section~\ref{sec:greedy} proves the insertion lemma for finite greedy matchings. Section~\ref{sec:torus} proves the tail bound on a flat torus. Section~\ref{sec:limit} passes to $\R^d$ and proves the theorem and its corollaries. The open problems follow the proofs.
+
+\section{The stable matching as a local rule}\label{sec:local}
+
+A \emph{configuration} is a pair $\omega=(\omega_R,\omega_B)$ of disjoint locally finite subsets of $\R^d$. A \emph{descending chain} is an infinite sequence $x_0,x_1,\dots$ of points of $\omega$ such that $x_{i+1}$ is a potential partner of $x_i$ and $|x_{i+1}-x_i|$ is strictly decreasing in $i$; repetitions are allowed. Call $\omega$ \emph{generic} if it is non-equidistant (no two distinct unordered pairs of its points have the same distance) and has no descending chain. These are the hypotheses of \cite[Proposition~9]{HPPS09}, there for chains of arbitrary colours.
+
+\begin{lemma}\label{lem:paths}
+Let $\eta$ be a Poisson process of intensity $2$ on $\R^d$ (all points, colours ignored), $x\in\R^d$ and $s>0$. The expected number of sequences $(x_1,\dots,x_n)$ of distinct points of $\eta$ with $s>|x_1-x|>|x_2-x_1|>\dots>|x_n-x_{n-1}|$ is $(2v_ds^d)^n/n!$.
+\end{lemma}
+
+\begin{proof}
+By the multivariate Mecke equation~\cite[Theorem~4.4]{LP17} the expectation is
+\[
+2^n\int\!\!\cdots\!\!\int \mathbf 1\{s>|x_1-x|>\dots>|x_n-x_{n-1}|\}\,dx_1\cdots dx_n
+=2^n\int_{B(0,s)^n}\mathbf 1\{|z_1|>\dots>|z_n|\}\,dz ,
+\]
+with $z_i=x_i-x_{i-1}$ and $x_0=x$. The $n!$ orderings of $|z_1|,\dots,|z_n|$ have equal measure and ties are null, so the integral is $(v_ds^d)^n/n!$.
+\end{proof}
+
+This computation is the standard way to exclude descending chains in Poisson processes. Holroyd, Pemantle, Peres and Schramm attribute the property for Poisson processes to H\"aggstr\"om and Meester~\cite{HM96}; see the paragraph after~\cite[Proposition~9]{HPPS09}.
+
+\begin{lemma}\label{lem:generic}
+The configuration $(\eta_R,\eta_B)$ is generic almost surely, and so is $(\eta_R\cup\{0\},\eta_B)$.
+\end{lemma}
+
+\begin{proof}
+Disjointness, local finiteness and non-equidistance hold almost surely: by the multivariate Mecke equation, the expected number of point pairs at equal distances is an integral over a Lebesgue-null set. Suppose $x_0,x_1,\dots$ is a descending chain and let $\ell_1=|x_1-x_0|$. Consecutive pairs $\{x_i,x_{i+1}\}$ have distinct lengths and are therefore distinct, so infinitely many distinct points occur. By local finiteness, $|x_t|\to\infty$ along a subsequence. Take the chronological loop erasure of $(x_0,\dots,x_t)$. It is the path $y_0=x_0,\ y_{k+1}=x_{\sigma_k+1}$, where $\sigma_k$ is the last time at most $t$ at which the walk visits $y_k$. Its steps are the steps $(x_{\sigma_k},x_{\sigma_k+1})$ of the chain with $\sigma_0<\sigma_1<\cdots$. So it is a self-avoiding path from $x_0$ with strictly decreasing step lengths, all at most $\ell_1$, and it has at least $|x_t-x_0|/\ell_1$ steps. Hence $x_0$ starts such paths of every length $n$. For an integer $k$, let $E_k$ be the event that some point $x\in B(0,k)$ of the configuration starts such paths of every length with first step shorter than $k$. By the Mecke equation~\cite[Theorem~4.1]{LP17} and Lemma~\ref{lem:paths}, for every $n$,
+\[
+\Pb(E_k)\le 2\int_{B(0,k)}\frac{(2v_dk^d)^n}{n!}\,dx\xrightarrow[n\to\infty]{}0 .
+\]
+A descending chain lies in some $E_k$, so there is none almost surely. The set of generic configurations is translation invariant. Hence, by the Mecke equation applied to $\eta_R$ and stationarity, $\Pb((\eta_R\cup\{0\},\eta_B)\text{ not generic})=\E\big[\#(\eta_R\cap[0,1]^d)\,\mathbf 1\{(\eta_R,\eta_B)\text{ not generic}\}\big]=0$.
+\end{proof}
+
+Fix a generic $\omega$. For a point $x$ of $\omega$ and $s>0$, let $N(x,s)$ be the finite set of potential partners $y$ of $x$ with $|x-y|<s$. The \emph{query tree} $\mathcal T(x,s)$ is the set of finite sequences $(x_0,\dots,x_k)$ with $x_0=x$, $x_1\in N(x,s)$ and $x_{i+1}\in N(x_i,|x_i-x_{i-1}|)$ for $i\ge1$, ordered by extension. It is finitely branching. An infinite branch would be a descending chain. So $\mathcal T(x,s)$ is finite by K\"onig's lemma. Define $F(x,s)\in\{0,1\}$ by
+\begin{equation}\label{eq:rule}
+F(x,s)=1\iff F(y,|x-y|)=0\ \text{ for all } y\in N(x,s).
+\end{equation}
+The subtree of $\mathcal T(x,s)$ below a child $y$ is a copy of $\mathcal T(y,|x-y|)$, of smaller height. So \eqref{eq:rule} defines $F$ by induction on the height. Read $F(x,s)=1$ as ``$x$ is still free just before length $s$''.
+
+\begin{proposition}\label{prop:local}
+Let $\omega$ be generic and let $M$ be the set of pairs $\{x,y\}$ of potential partners with $F(x,|x-y|)=F(y,|x-y|)=1$. Then:
+\begin{enumerate}
+\item[(i)] for all $x$ and $s$, $F(x,s)=1$ if and only if $x$ has no $M$-partner at distance less than $s$;
+\item[(ii)] $M$ is a partial matching, and it is stable;
+\item[(iii)] every stable partial matching of $\omega$ equals $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Suppose $F(x,s)=1$ and $y\in N(x,s)$. Then $F(y,|x-y|)=0$ by~\eqref{eq:rule}, so $\{x,y\}\notin M$. Suppose instead $F(x,s)=0$. The set of $y\in N(x,s)$ with $F(y,|x-y|)=1$ is nonempty and finite; let $y$ be its element closest to $x$. Every $w\in N(x,|x-y|)$ is closer to $x$ than $y$, so $F(w,|x-w|)=0$; hence $F(x,|x-y|)=1$ and $\{x,y\}\in M$, with $|x-y|<s$.
+
+(ii) If $\{x,y\},\{x,y'\}\in M$ with $|x-y|<|x-y'|$, then $F(x,|x-y'|)=1$ contradicts (i), because $y$ is an $M$-partner at distance less than $|x-y'|$. If a pair $x,y$ of potential partners satisfies~\eqref{eq:unstable} for $M$ with $\ell=|x-y|$, then by (i) $F(x,\ell)=F(y,\ell)=1$. So $\{x,y\}\in M$ and $|x-M(x)|=\ell$, a contradiction.
+
+(iii) Let $m$ be a stable partial matching and let $G(x,s)=1$ if $x$ has no $m$-partner at distance less than $s$. For potential partners $x,y$ at distance $\ell$ we claim that $\{x,y\}\in m$ if and only if $G(x,\ell)=G(y,\ell)=1$. ``Only if'' is clear. Conversely, if $G(x,\ell)=G(y,\ell)=1$ and $\{x,y\}\notin m$, then $|x-m(x)|\ne\ell$ by non-equidistance, so $|x-m(x)|>\ell$; similarly $|y-m(y)|>\ell$. Then $x,y$ satisfy~\eqref{eq:unstable}, which is impossible. Next, $G$ satisfies~\eqref{eq:rule}. If $G(x,s)=1$ and $y\in N(x,s)$, then $G(x,|x-y|)=1$ and $\{x,y\}\notin m$, so $G(y,|x-y|)=0$ by the claim. If $G(x,s)=0$, the $m$-partner $y$ of $x$ lies in $N(x,s)$ and $G(y,|x-y|)=1$. Induction on the height of the finite query trees gives $G=F$. The claim then gives $m=M$.
+\end{proof}
+
+Proposition~\ref{prop:local} applies almost surely under $\Pb$ and $\Pb^*$ by Lemma~\ref{lem:generic}. The matching $M$ is a measurable, isometry-equivariant function of the configuration. By (i), $\{X\ge s\}=\{F(0,s)=1\}$ under $\Pb^*$. Almost surely no point lies at distance exactly $r$ from the origin, so
+\begin{equation}\label{eq:XF}
+\Pb^*(X>r)=\Pb\big(F(0,r)=1\text{ in }(\eta_R\cup\{0\},\eta_B)\big).
+\end{equation}
+
+\section{Greedy matchings and the insertion lemma}\label{sec:greedy}
+
+Let $R$ and $B$ be disjoint finite sets of red and blue vertices, $E\subseteq R\times B$ a set of edges, and $\ell\colon E\to(0,\infty)$ injective. The \emph{greedy matching} processes the edges in increasing order of $\ell$ and accepts an edge if both endpoints are still unmatched. For $t\ge0$ let $F_R(t)\subseteq R$ and $F_B(t)\subseteq B$ be the sets of free (unmatched) vertices after all edges with $\ell\le t$ have been processed, and let $F_R(t-)$, $F_B(t-)$ be the same before the edges with $\ell\ge t$.
+
+\begin{lemma}\label{lem:greedyrule}
+For a vertex $x$ and $s>0$, $x$ is free before length $s$ if and only if no edge $\{x,y\}$ with $\ell(\{x,y\})<s$ has $y$ free before length $\ell(\{x,y\})$.
+\end{lemma}
+
+\begin{proof}
+An edge of length $\ell_0$ is accepted if and only if both endpoints are free before length $\ell_0$. If $x$ is free before $s$ and $y$ is free before $\ell_0<s$, then $x$ is also free before $\ell_0$, so the edge $\{x,y\}$ is accepted and $x$ is matched before $s$, a contradiction. Conversely, if $x$ is matched before $s$ by an edge $\{x,y\}$, then $y$ was free before its length.
+\end{proof}
+
+\begin{lemma}[insertion]\label{lem:insertion}
+Let $z\notin R\cup B$ be a new red vertex. Let $E'=E\cup E_z$ with $E_z\subseteq\{z\}\times B$, and let $\ell'$ be an injective extension of $\ell$ to $E'$. Let $F'$ denote the free sets of the greedy matching for $(R\cup\{z\},B,E',\ell')$. Then for every $t$ (and with $t-$ in place of $t$) exactly one of the following holds:
+\begin{enumerate}
+\item[(A)] $F'_R(t)=F_R(t)\cup\{p\}$ for some $p\notin F_R(t)$, and $F'_B(t)=F_B(t)$;
+\item[(B)] $F'_R(t)=F_R(t)$, and $F'_B(t)=F_B(t)\setminus\{w\}$ for some $w\in F_B(t)$.
+\end{enumerate}
+The same holds for a new blue vertex with the colours exchanged.
+\end{lemma}
+
+\begin{proof}
+Run both greedy matchings on the merged order of $E'$. In the original matching, regard $z$ as a vertex that is never free, so the edges in $E_z$ are rejected there. Before any edge is processed, (A) holds with $p=z$. Consider the next edge $\{a,b\}$, $a$ red and $b$ blue. In state (A) the two runs decide differently only if $a=p$ and $b$ is free in both. Then only the new run accepts, and the state becomes (B) with $w=b$. If both runs accept, then $a\ne p$ and $p$ stays. In state (B) the runs decide differently only if $b=w$ and $a$ is free in both. Then only the original run accepts, and the state becomes (A) with $p=a$. Otherwise the state is unchanged.
+\end{proof}
+
+This alternating-discrepancy behaviour is elementary and is not claimed as new. When the vertices are points of a space, write
+\[
+\xi_t=\sum_{a\in F_R(t)}\delta_a-\sum_{b\in F_B(t)}\delta_b
+\]
+for the \emph{signed free measure}. Lemma~\ref{lem:insertion} says that $\xi'_t=\xi_t+\delta_{Y_t}$ for a vertex $Y_t$ (namely $p$ or $w$) when a red vertex is inserted, and $\xi'_t=\xi_t-\delta_{Y_t}$ when a blue vertex is inserted. The total counts of the two colours need not be equal.
+
+\begin{remark}[numerical check of Lemma~\ref{lem:insertion}]\label{rem:inscheck}
+The script \texttt{code/check\_insertion.py} runs the greedy matching on the complete bipartite graph with two original red vertices, one inserted red vertex and three blue vertices. It uses all $9!=362{,}880$ edge orders and confirms (A) or (B) after each of the $3{,}265{,}920$ nonempty prefixes (output in \texttt{data/insertion\_check.txt}). The script \texttt{code/check\_insertion\_random.py} uses $200{,}000$ random bipartite graphs with up to six vertices of each colour, unequal colour counts, red or blue insertions and random positions of the new edges in the order. It confirms the lemma at all $1{,}438{,}217$ prefixes (\texttt{data/insertion\_check\_random.txt}, seed $20261209$).
+\end{remark}
+
+\section{The tail bound on a torus}\label{sec:torus}
+
+Let $L>2r>0$ and $\T_L=\R^d/L\mathbb Z^d$ with the flat distance $\rho_L$. Let $\eta^L=(\eta^L_R,\eta^L_B)$ be independent Poisson processes of unit intensity on $\T_L$. Almost surely $\eta^L$ is finite, its colours are disjoint, and all distances between distinct pairs of points are distinct. This also holds for $\eta^L$ with an added point $(x,c)$, for almost every $x\in\T_L$, by the Mecke equation. The \emph{greedy matching at cutoff $r$} is the greedy matching of Section~\ref{sec:greedy} on the edges $\{a,b\}$, $a$ red and $b$ blue, with $\rho_L(a,b)\le r$ and $\ell=\rho_L$. Let $\xi^L_r$ be its signed free measure after all these edges are processed. Let
+\[
+p_L(r)=\Pb\big(0\text{ is free at cutoff }r\text{ in }(\eta^L_R\cup\{0\},\eta^L_B)\big).
+\]
+
+\begin{proposition}\label{prop:variance}
+For every bounded measurable $f\colon\T_L\to\R$, the variable $Q=\xi^L_r(f)$ satisfies $\E Q=0$ and
+\[
+\Var Q\le 2\int_{\T_L}f(y)^2\,dy .
+\]
+\end{proposition}
+
+\begin{proof}
+Set $Q=0$ on the null set of non-generic configurations. Since $|Q|\le\|f\|_\infty\,(\eta^L_R(\T_L)+\eta^L_B(\T_L))$, $Q$ is square integrable. Exchanging the colours preserves the law of $\eta^L$ and maps $\xi^L_r$ to $-\xi^L_r$, so $\E Q=0$. We view $\eta^L$ as one Poisson process on $\mathbb X=\T_L\times\{R,B\}$ with the finite intensity measure $\lambda=\mathrm{Leb}\otimes(\delta_R+\delta_B)$. The Poincar\'e inequality of Last and Penrose~\cite[Theorem~18.7]{LP17} gives
+\[
+\Var Q\le\int_{\mathbb X}\E\big[(D_{(x,c)}Q)^2\big]\,\lambda(d(x,c)),\qquad D_{(x,c)}Q=Q(\eta^L+\delta_{(x,c)})-Q(\eta^L).
+\]
+For $\lambda$-almost every $(x,c)$, Lemma~\ref{lem:insertion} gives, almost surely, $D_{(x,R)}Q=f(Y_R(x,\eta^L))$ and $D_{(x,B)}Q=-f(Y_B(x,\eta^L))$. Here $Y_c(x,\eta^L)$ is the vertex carrying the discrepancy at the end of the sweep after a point of colour $c$ is inserted at $x$. The greedy matching commutes with translations of $\T_L$, so $Y_c(x,\eta^L)=x+Y_c(0,\eta^L-x)$, and $\eta^L-x$ has the law of $\eta^L$. By Tonelli's theorem and the translation invariance of Lebesgue measure on $\T_L$,
+\[
+\int_{\T_L}\E\,f(Y_c(x,\eta^L))^2\,dx=\E\int_{\T_L}f\big(x+Y_c(0,\eta^L)\big)^2\,dx=\int_{\T_L}f^2 .
+\]
+This is a mass-transport identity in the sense of \cite[Lemma~8]{HPPS09}. It needs no conditional uniformity of $Y_c$. Summing over the two colours gives the claim.
+\end{proof}
+
+\begin{lemma}[one colour in a small ball]\label{lem:mono}
+Let $A\subseteq\T_L$ have $\rho_L$-diameter at most $r$. Then at cutoff $r$, $A$ does not contain free points of both colours. Hence $|\xi^L_r(A)|$ is the number of free points in $A$.
+\end{lemma}
+
+\begin{proof}
+If a red $a$ and a blue $b$ in $A$ were both free at the end, they would have been free when the edge $\{a,b\}$, of length $\rho_L(a,b)\le r$, was processed, since free sets only shrink. That edge would then have been accepted.
+\end{proof}
+
+Lemma~\ref{lem:mono} is the observation~\cite[(22)]{HPPS09} of Holroyd, Pemantle, Peres and Schramm, in the setting of the truncated greedy matching.
+
+\begin{proposition}\label{prop:torus}
+For $L>2r$, $p_L(r)\le(2v_d(r/2)^d)^{-1/2}=C_d\,r^{-d/2}$.
+\end{proposition}
+
+\begin{proof}
+Let $A$ be the image in $\T_L$ of the open Euclidean ball of radius $r/2$ about the origin. Since $r/2<L/2$, $|A|=v_d(r/2)^d$, and $A$ has $\rho_L$-diameter less than $r$. Let $N(A)$ be the number of free points in $A$ at cutoff $r$. By the Mecke equation~\cite[Theorem~4.1]{LP17} on $\T_L$ and translation invariance, the expected number of free red points in $A$ is $\int_A\Pb(x\text{ free in }\eta^L\cup\{(x,R)\})\,dx=|A|\,p_L(r)$. By colour symmetry the same holds for blue. By Lemma~\ref{lem:mono}, the Cauchy--Schwarz inequality and Proposition~\ref{prop:variance} with $f=\mathbf 1_A$,
+\[
+2|A|\,p_L(r)=\E N(A)=\E|\xi^L_r(A)|\le\big(\E\,\xi^L_r(A)^2\big)^{1/2}\le(2|A|)^{1/2}.
+\]
+Finally $(2|A|)^{-1/2}=(2^{1-d}v_dr^d)^{-1/2}=C_dr^{-d/2}$.
+\end{proof}
+
+\begin{remark}[a proof without the Poincar\'e inequality]\label{rem:es}
+Proposition~\ref{prop:variance} also follows from the Efron--Stein inequality~\cite{ES81}, in the form for non-symmetric functions of independent variables~\cite{St86}. Let $V=L^d$ and $n\ge V$. Give each colour $n$ independent slots, each occupied with probability $q=V/n$ by a uniform point of $\T_L$, and let $Q$ be computed from the occupied slots. Resample one slot. If exactly one of its two values is occupied (probability $2q(1-q)$), the change in $Q$ is $\pm f(Y)$ by Lemma~\ref{lem:insertion}. Here the inserted point is uniform and independent of the other slots, whose law is translation invariant. The computation in the proof of Proposition~\ref{prop:variance} gives $\E f(Y)^2=V^{-1}\int f^2$. If both values are occupied (probability $q^2$), compare both with the empty slot and use $(a-b)^2\le2a^2+2b^2$; this gives at most $4V^{-1}\int f^2$. Summing over the $2n$ slots with the factor $\tfrac12$ gives
+\[
+\Var Q\le\tfrac12\cdot2n\,\big(2q(1-q)+4q^2\big)V^{-1}\!\int f^2=(2+2q)\int f^2 .
+\]
+As $n\to\infty$ the colour counts converge to independent Poisson$(V)$ variables. Given the counts, the positions are independent and uniform under both laws. Since $|Q|\le\|f\|_\infty$ times the total count, and the binomial fourth moments are bounded uniformly in $n$, $\E Q$ and $\E Q^2$ converge to their Poisson values. This gives $\Var Q\le2\int f^2$ again.
+\end{remark}
+
+\section{Passage to \texorpdfstring{$\R^d$}{R\^d} and proofs of the main results}\label{sec:limit}
+
+\begin{lemma}\label{lem:limit}
+For every $r>0$, $p_L(r)\to\Pb^*(X>r)$ as $L\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $(\eta_R\cup\{0\},\eta_B)$ be the Palm configuration in $\R^d$. Let $\Lambda_L=[-L/2,L/2)^d$ and let $\pi_L\colon\Lambda_L\to\T_L$ be the restriction of the quotient map, a measure-preserving bijection. Then $\eta^L_c=\pi_L(\eta_c\cap\Lambda_L)$, $c\in\{R,B\}$, are independent unit-intensity Poisson processes on $\T_L$. So $p_L(r)$ is the probability that $\pi_L(0)$ is free at cutoff $r$ in $(\eta^L_R\cup\{\pi_L(0)\},\eta^L_B)$. Almost surely no torus partner of $\pi_L(0)$ is at distance exactly $r$, so this is the event that $\pi_L(0)$ is free before length $r$.
+
+Let $H$ be the largest norm of a point appearing in the finite query tree $\mathcal T(0,r)$, and suppose $H+r<L/2$. Take a point $x$ of $\mathcal T(0,r)$ and $s\le r$. If $y\in N(x,s)$, then $|y|<L/2$, so $y\in\Lambda_L$ and $\rho_L(\pi_Lx,\pi_Ly)\le|x-y|$. Conversely, suppose $y'\in\Lambda_L$ and $\rho_L(\pi_Lx,\pi_Ly')<s$. Then $|x-y'+kL|<s$ for some $k\in\mathbb Z^d$, so $y'-kL\in B(0,L/2)\subseteq\Lambda_L$, which forces $k=0$. Hence the torus partners of $\pi_Lx$ at distance less than $s$ are exactly the images of $N(x,s)$, at the same distances. Write $F_L(x',s)=1$ if $x'$ is free before length $s$ in the torus greedy matching. By Lemma~\ref{lem:greedyrule}, $F_L$ satisfies the analogue of~\eqref{eq:rule} on the torus. Induction on the height of the subtrees of $\mathcal T(0,r)$ therefore gives $F_L(\pi_Lx,s)=F(x,s)$ for every node of $\mathcal T(0,r)$, where $x$ is the last point of the node and $s$ is the length of its last step ($s=r$ at the root), and in particular $F_L(\pi_L0,r)=F(0,r)$. By~\eqref{eq:XF},
+\[
+|p_L(r)-\Pb^*(X>r)|\le\Pb(H\ge L/2-r)\xrightarrow[L\to\infty]{}0,
+\]
+because $\mathcal T(0,r)$ is almost surely finite (Lemma~\ref{lem:generic}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:limit} and Proposition~\ref{prop:torus}, $\Pb^*(X>r)=\lim_{L\to\infty}p_L(r)\le C_dr^{-d/2}$. The bound $1$ is trivial.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:moments}]
+First, $\Pb^*(X=\infty)\le\Pb^*(X>r)\to0$. By the Mecke equation, the expected number of unmatched red points in $[0,1]^d$ equals $\Pb^*(X=\infty)=0$. By colour symmetry the same holds for blue, so $M$ is almost surely perfect. Let $r_0=C_d^{2/d}=(2^{d-1}/v_d)^{1/d}$, so that $C_dr_0^{-d/2}=1$. For $0<\alpha<d/2$,
+\[
+\E^*X^\alpha=\int_0^\infty\alpha r^{\alpha-1}\Pb^*(X>r)\,dr\le r_0^\alpha+\alpha C_d\int_{r_0}^\infty r^{\alpha-1-d/2}\,dr=r_0^\alpha\Big(1+\frac{\alpha}{d/2-\alpha}\Big)=r_0^\alpha\frac{d}{d-2\alpha}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:plane}]
+For $\alpha<1$ use Corollary~\ref{cor:moments} with $d=2$. By Proposition~\ref{prop:local} and Corollary~\ref{cor:moments}, $M$ is a translation-invariant two-colour matching scheme. So \cite[Theorem~2]{HPPS09} gives $\E^*X=\infty$, and hence $\E^*X^\alpha=\infty$ for $\alpha\ge1$, since $X\le1+X^\alpha$.
+\end{proof}
+
+In $d=1$ the same argument gives $\E^*X^\alpha<\infty$ if and only if $\alpha<1/2$, as was known from~\cite[Theorems~2 and~6]{HPPS09}.
+
+\begin{remark}[constants and simulations]\label{rem:numerics}
+The values $C_1=0.707107$, $C_2=0.797885$ and $C_3=0.977205$ and the radii $r_0$ are printed by \texttt{code/constants.py} (\texttt{data/constants.txt}). The program \texttt{code/torus.cpp} (with \texttt{code/torus\_geometry.hpp}) runs the greedy matching at cutoffs $r=1,2,4,\dots$ on Poisson samples on $\T_L$. The driver \texttt{code/run\_tori.py} runs the four jobs listed in it, and \texttt{code/summarise\_tori.py} writes \texttt{data/torus\_summary.tsv}. The estimator of $p_L(r)$ is the total number of free points divided by $2L^d$; by the Mecke equation it is unbiased. With one Monte Carlo standard error in parentheses:
+\begin{itemize}
+\item $d=2$, $L=256$, $48$ samples: $p_L(32)=0.007917\,(0.000160)$, which is $0.318$ times $C_2\,32^{-1}$;
+\item $d=3$, $L=64$, $32$ samples: $p_L(8)=0.007803\,(0.000099)$, which is $0.181$ times $C_3\,8^{-3/2}$.
+\end{itemize}
+The local exponents $\log_2(p_L(r/2)/p_L(r))$ at these radii are $1.010\,(0.024)$ and $1.521\,(0.016)$. These numbers describe finite tori and finite radii and are consistent with Theorem~\ref{thm:main}; no proof uses them.
+\end{remark}
+
+\section*{Open problems}
+
+The questions below concern the points where the argument above stops.
+
+\begin{enumerate}
+\item[(1)] \emph{The critical moment for $d\ge3$.} Is $\E^*X^{d/2}=\infty$ for the two-colour stable matching in every dimension $d\ge3$? This is the remaining half of~\cite[Open Problems~(i)]{HPPS09}. Every step of the proof above is an upper bound. The Cauchy--Schwarz step $\E|\xi^L_r(A)|\le(\E\,\xi^L_r(A)^2)^{1/2}$ cannot be reversed without anticoncentration of the residual charge $\xi^L_r(A)$, and Proposition~\ref{prop:variance} gives no lower bound on its variance. A proof must use stability in an essential way: in $d\ge3$ there are translation-invariant schemes with $\E^*e^{CX^d}<\infty$~\cite[Theorem~1(iii)]{HPPS09}, including factor schemes~\cite{Tim23}. The discrepancy argument behind~\cite[Theorem~2]{HPPS09} compares the fluctuation $r^{d/2}$ of the colour imbalance in a ball with the size $r^{d-1}$ of its boundary. Heuristically it is effective only for $d\le2$.
+
+\item[(2)] \emph{A pointwise lower bound.} For $d\ge2$, is $\Pb^*(X>r)\ge c_d\,r^{-d/2}$ for all $r\ge1$? Even in the plane, Corollary~\ref{cor:plane} does not determine the power law pointwise. It only shows that $\Pb^*(X>r)$ is not bounded by any integrable function of $r$ on $[1,\infty)$; for instance $\limsup_{r\to\infty}r(\log r)^2\,\Pb^*(X>r)=\infty$. The only lower bound for all $r$ proved here is the trivial $\Pb^*(X>r)\ge e^{-v_dr^d}$ (no blue point within distance $r$), as in~\cite[(2)]{HPPS09}. A lower bound $\Pb^*(X>r)\ge1/(1+v_dr^d)$ is suggested by a differential inequality for $r\mapsto\Pb^*(X>r)$, obtained from the two-point Mecke formula and the Harris--FKG inequality~\cite[Theorem~20.4]{LP17}, but it is not proved here.
+
+\item[(3)] \emph{The range of one insertion.} Let $Y^L_r=Y_R(0,\eta^L)$ be the discrepancy vertex of Lemma~\ref{lem:insertion} for a red point inserted at the origin of $\T_L$ at cutoff $r$, viewed in $\Lambda_L$. Are there constants $K_d$ and $\delta_d>0$ such that $\liminf_{L\to\infty}\Pb(\|Y^L_r\|_\infty\le K_dr)\ge\delta_d$ for all large $r$? A positive answer would settle (1) and (2). Let $C$ be a cube of side $4m\le L$ and volume $V\ge1$, and let $S=\eta^L_R(C)-\eta^L_B(C)$. The Mecke equation and the proof of Proposition~\ref{prop:variance} give
+\[
+\Cov(\xi^L_r(C),S)=2\int_C\Pb\big(x+Y^L_r\in C\big)\,dx .
+\]
+If $\Pb(\|Y^L_r\|_\infty\le m)\ge\delta$, this is at least $2^{1-d}\delta V$, by restricting to the concentric cube of side $2m$. On the other side, split $\E[\xi^L_r(C)S]$ according to whether $|S|\le K\sqrt V$. Use $\E S^4=2V+12V^2$, $\E\,\xi^L_r(C)^2\le2V$ and $\E|\xi^L_r(C)|\le2Vp_L(r)$, the last because $|\xi^L_r(C)|$ is at most the number of free points in $C$. This gives
+\[
+2^{1-d}\delta V\le2KV^{3/2}p_L(r)+\sqrt{28}\,V/K ,
+\]
+and a choice of $K$ depending on $d$ and $\delta$ gives $p_L(r)\ge c_{d,\delta}m^{-d/2}$. With $m=K_dr$ and Lemma~\ref{lem:limit} this yields $\Pb^*(X>r)\ge c'_dr^{-d/2}$ for all large $r$. The argument stops at the displacement. $Y^L_r$ is the end of an alternating chain of hops of increasing lengths, each at most $r$, whose number is not controlled. Bounding hop by hop gives no estimate of order $r$. Conversely, Proposition~\ref{prop:torus} and the same computation show that the median of $\|Y^L_r\|_\infty$ is at least of order $r$.
+
+\item[(4)] \emph{The constant.} Does $r^{d/2}\,\Pb^*(X>r)$ converge as $r\to\infty$ for $d\ge2$, and is its $\limsup$ strictly smaller than $C_d$? Three steps of the proof lose a constant factor: the Poincar\'e inequality, which is an equality only for linear functionals; the Cauchy--Schwarz inequality, which is an equality only if $|\xi^L_r(A)|$ is constant; and the choice of a ball of diameter $r$ as the monochromatic set. The simulations of Remark~\ref{rem:numerics} give ratios to the bound of about $0.32$ in $d=2$ and $0.18$ in $d=3$ at the largest radii.
+
+\item[(5)] \emph{Unequal intensities.} Let the red and blue intensities be $\lambda>\mu>0$, and let $p_B(r)$ be the Palm probability that a blue point is not matched within distance $r$. Lemmas~\ref{lem:insertion} and~\ref{lem:mono} and the proof of Proposition~\ref{prop:variance} still apply, with $\Var\xi^L_r(f)\le(\lambda+\mu)\int f^2$ and $\E\,\xi^L_r(A)=(\lambda-\mu)|A|$ by conservation of charge. The free blue points in $A$ number $\xi^L_r(A)_-$, and $z_-\le(z-m)^2/(4m)$ for $m>0$. So the proofs of Proposition~\ref{prop:torus} and Lemma~\ref{lem:limit} give only $p_B(r)\le(\lambda+\mu)/(4\mu(\lambda-\mu)v_d(r/2)^d)$, while $p_B(r)\ge e^{-\lambda v_dr^d}$ trivially. Is $-\log p_B(r)$ of order $r^d$, and does $r^{-d}\log p_B(r)$ converge? An exponential bound needs control of exponential moments of $\xi^L_r(A)$, which the Poincar\'e inequality does not provide.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:inscheck} and~\ref{rem:numerics} are in the directory \texttt{code/} that accompanies this paper. They check the insertion lemma, simulate the truncated greedy matching on tori and compute the constants. Their outputs, including the per-sample simulation tables and \texttt{data/torus\_summary.tsv}, are in the accompanying directory \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, its corollaries and the programs of Remarks~\ref{rem:inscheck} and~\ref{rem:numerics} were produced by an agent running OpenAI's Codex (GPT-6.2), except \texttt{code/check\_insertion\_random.py} and \texttt{code/constants.py}, which were written by the agent that wrote the text. Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The model, the conjecture, the bound $\E^*X^{d/2}=\infty$ in the plane and the observation behind Lemma~\ref{lem:mono} are due to Holroyd, Pemantle, Peres and Schramm~\cite{HPPS09} (with Theorem~2 there going back to Holroyd and Peres~\cite{HP05}). The Poincar\'e inequality and the Mecke equations used are as in Last and Penrose~\cite{LP17}. These results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AAH21}
+G.~Amir, O.~Angel and A.~E.~Holroyd,
+\emph{Multicolour Poisson matching},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~4, 1811--1833. \url{https://doi.org/10.1214/21-AIHP1147}
+
+\bibitem{ES81}
+B.~Efron and C.~Stein,
+\emph{The jackknife estimate of variance},
+Ann.\ Statist.\ \textbf{9} (1981), no.~3, 586--596. \url{https://doi.org/10.1214/aos/1176345462}
+
+\bibitem{GS62}
+D.~Gale and L.~S.~Shapley,
+\emph{College admissions and the stability of marriage},
+Amer.\ Math.\ Monthly \textbf{69} (1962), no.~1, 9--15. \url{https://doi.org/10.1080/00029890.1962.11989827}
+
+\bibitem{HM96}
+O.~H\"aggstr\"om and R.~Meester,
+\emph{Nearest neighbor and hard sphere models in continuum percolation},
+Random Structures Algorithms \textbf{9} (1996), no.~3, 295--315. \url{https://doi.org/10.1002/(SICI)1098-2418(199610)9:3<295::AID-RSA3>3.0.CO;2-S}
+
+\bibitem{HHP09}
+C.~Hoffman, A.~E.~Holroyd and Y.~Peres,
+\emph{Tail bounds for the stable marriage of Poisson and Lebesgue},
+Canad.\ J.\ Math.\ \textbf{61} (2009), no.~6, 1279--1299. \url{https://doi.org/10.4153/CJM-2009-060-7}
+
+\bibitem{HJW22}
+A.~E.~Holroyd, S.~Janson and J.~W\"astlund,
+\emph{Minimal matchings of point processes},
+Probab.\ Theory Related Fields \textbf{184} (2022), 571--611. \url{https://doi.org/10.1007/s00440-022-01151-y}
+
+\bibitem{HMP20}
+A.~E.~Holroyd, J.~B.~Martin and Y.~Peres,
+\emph{Stable matchings in high dimensions via the Poisson-weighted infinite tree},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 826--846. \url{https://doi.org/10.1214/19-AIHP984}
+
+\bibitem{HPPS09}
+A.~E.~Holroyd, R.~Pemantle, Y.~Peres and O.~Schramm,
+\emph{Poisson matching},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{45} (2009), no.~1, 266--287. \url{https://doi.org/10.1214/08-AIHP170}; arXiv:0712.1867v3.
+
+\bibitem{HP05}
+A.~E.~Holroyd and Y.~Peres,
+\emph{Extra heads and invariant allocations},
+Ann.\ Probab.\ \textbf{33} (2005), no.~1, 31--52. \url{https://doi.org/10.1214/009117904000000603}
+
+\bibitem{KLY20}
+M.~A.~Klatt, G.~Last and D.~Yogeshwaran,
+\emph{Hyperuniform and rigid stable matchings},
+Random Structures Algorithms \textbf{57} (2020), no.~2, 439--473. \url{https://doi.org/10.1002/rsa.20923}
+
+\bibitem{LP17}
+G.~Last and M.~Penrose,
+\emph{Lectures on the Poisson Process},
+Institute of Mathematical Statistics Textbooks~7, Cambridge University Press, Cambridge, 2017. \url{https://doi.org/10.1017/9781316104477}
+
+\bibitem{St86}
+J.~M.~Steele,
+\emph{An Efron--Stein inequality for nonsymmetric statistics},
+Ann.\ Statist.\ \textbf{14} (1986), no.~2, 753--758. \url{https://doi.org/10.1214/aos/1176349952}
+
+\bibitem{Tim09}
+\'A.~Tim\'ar,
+\emph{Invariant matchings of exponential tail on coin flips in $\mathbb Z^d$},
+preprint, 2009, arXiv:0909.1090.
+
+\bibitem{Tim23}
+\'A.~Tim\'ar,
+\emph{A factor matching of optimal tail between Poisson processes},
+Combinatorica \textbf{43} (2023), no.~2, 421--427. \url{https://doi.org/10.1007/s00493-023-00051-6}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
